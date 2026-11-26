@@ -66,23 +66,39 @@ async function request(path, options = {}){
     }
 
 }
+const renderArea = document.getElementById("articlesArea");
 async function render(path, options = {}){
-    const renderArea = document.getElementById("articlesArea");
     const data = await request(path, options)
     renderArea.replaceChildren()
     data.forEach(article => {
         const card = document.createElement("div")
         const titre = document.createElement('h3')
+        const id = document.createElement('p')
         const description = document.createElement('p')
         const prix = document.createElement('p')
         const statut = document.createElement('p')
         const date = document.createElement('p')
+        const divBtns = document.createElement('div')
+        const modifyBtn = document.createElement("button")
+        const deleteBtn = document.createElement("button")
+        titre.classList.add("titreArticle")
+        description.classList.add("descriptionArticle")
+        prix.classList.add("prixArticle")
+        statut.classList.add("statutArticle")
+        date.className = "dateArticle"
+        id.classList.add("hide", "idArticle")
+        modifyBtn.textContent = "modifier"
+        deleteBtn.textContent = "supprimer"
+        modifyBtn.classList.add("modifyBtn")
+        deleteBtn.classList.add("deleteBtn")
+        divBtns.append(modifyBtn, deleteBtn)
         titre.textContent = `${article.titre}`
+        id.textContent = article.id
         description.textContent = `description: ${article.description}`
         prix.textContent = `Prix: ${article.prix} DH`
         statut.textContent = article.statut
         date.textContent = article.date
-        card.append(titre, description, prix, statut, date)
+        card.append(titre, description, prix, statut, date, divBtns, id)
         card.className = "card"
         renderArea.appendChild(card)
     })
@@ -118,6 +134,11 @@ const annulerBtnForm = document.getElementById("annulerBtnForm")
 const dialogForm = document.getElementById("dialogForm");
 const articlesForm = document.getElementById("articleForm")
 let id = 6; 
+const inputTitre = document.getElementById("inputTitre")
+const inputDescription = document.getElementById("inputDescription")
+const inputPrix = document.getElementById("inputPrix")
+const inputStatut = document.getElementById("inputStatut")
+const inputDate = document.getElementById("inputDate")
 articlesForm.addEventListener('submit', (e) => {
     e.preventDefault()
     const errTitre = document.getElementById("errTitre")
@@ -125,11 +146,6 @@ articlesForm.addEventListener('submit', (e) => {
     const errPrix = document.getElementById("errPrix")
     const errStatut = document.getElementById("errStatut")
     const errDate = document.getElementById("errDate")
-    const inputTitre = document.getElementById("inputTitre")
-    const inputDescription = document.getElementById("inputDescription")
-    const inputPrix = document.getElementById("inputPrix")
-    const inputStatut = document.getElementById("inputStatut")
-    const inputDate = document.getElementById("inputDate")
     let isValid = true;
     if(inputTitre.value.trim() == "" || inputTitre.value.trim().length < 3 || inputTitre.value.trim().length > 80){
         errTitre.classList.remove("hide")
@@ -190,5 +206,31 @@ ajouterBtn.addEventListener('click', function(){
 })
 annulerBtnForm.addEventListener("click", function(){
     dialogForm.close()
+})
+//us-04
+renderArea.addEventListener('click', (event) => {
+    if(event.target.tagName === 'BUTTON'){
+        let parent = event.target.closest('div').parentElement
+        if(event.target.textContent == "modifier"){
+            inputTitre.value = parent.querySelector(".titreArticle").textContent 
+            inputDescription.value = parent.querySelector(".descriptionArticle").textContent.slice(13)
+            inputPrix.value = parent.querySelector(".prixArticle").textContent.slice(6, -3)
+            inputStatut.value = parent.querySelector(".statutArticle").textContent
+            inputDate.value = parent.querySelector(".dateArticle").textContent
+            parent.querySelector("div .modifyBtn").textContent = "Modify"
+            let idArticle = parent.querySelector(".idArticle").textContent
+            request(`articles?id=${idArticle}`, {
+                method: 'PUT',
+                body: {
+                    titre: inputTitre.value,
+                    description: inputDescription.value,
+                    prix: inputPrix.value,
+                    statut: inputStatut.value,
+                    date: inputDate.value
+                }
+            })
+            dialogForm.showModal()
+        }        
+    }
 })
 

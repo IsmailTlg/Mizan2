@@ -1,4 +1,3 @@
-
 {
   "articles": [
     {
@@ -40,6 +39,14 @@
       "prix": 4800,
       "statut": "vendu",
       "date": "2026-11-14"
+    },
+    {
+      "id": "2RGAQah6tD0",
+      "titre": "idk ",
+      "description": "a description for the article ",
+      "prix": "5000",
+      "statut": "disponible",
+      "date": "2026-11-06"
     }
   ],
   "reservations": [
@@ -57,5 +64,6 @@
       "dateReservation": "2026-11-16",
       "statut": "confirmee"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
