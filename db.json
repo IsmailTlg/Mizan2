@@ -1,13 +1,12 @@
-
 {
   "articles": [
     {
-      "id": "1",
       "titre": "Bague en or 18 carats",
       "description": "Bague élégante en or jaune 18 carats.",
-      "prix": 3200,
+      "prix": "3200",
       "statut": "disponible",
-      "date": "2026-11-10"
+      "date": "2026-11-10",
+      "id": "1"
     },
     {
       "id": "2",
@@ -44,7 +43,7 @@
   ],
   "reservations": [
     {
-      "id": "1",
+      "id": "v1",
       "client": "Ahmed Benali",
       "articleId": "3",
       "dateReservation": "2026-11-15",
@@ -57,5 +56,6 @@
       "dateReservation": "2026-11-16",
       "statut": "confirmee"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
