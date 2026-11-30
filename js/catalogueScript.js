@@ -17,13 +17,13 @@ async function request(path, options = {}){
         controller.abort()
     }, 8000)
     try{
-        if(!navigator.onLine){
-            throw{
-                type: "offline", 
-                status: null,
-                message: "there is no internet connection"
-            }
-        }
+        // if(!navigator.onLine){
+        //     throw{
+        //         type: "offline", 
+        //         status: null,
+        //         message: "there is no internet connection"
+        //     }
+        // }
         const response = await fetch(`${baseUrl}${path}`, config)
         if(!response.ok){
             throw {
@@ -203,34 +203,49 @@ articlesForm.addEventListener('submit', (e) => {
 })
 ajouterBtn.addEventListener('click', function(){
     dialogForm.showModal()
+    submitBtn.textContent = "ajouter"
 })
 annulerBtnForm.addEventListener("click", function(){
     dialogForm.close()
 })
 //us-04
+const submitBtn = document.getElementById("submitBtn")
+let idArticle;
 renderArea.addEventListener('click', (event) => {
     if(event.target.tagName === 'BUTTON'){
         let parent = event.target.closest('div').parentElement
+        idArticle = parent.querySelector(".idArticle").textContent
         if(event.target.textContent == "modifier"){
             inputTitre.value = parent.querySelector(".titreArticle").textContent 
             inputDescription.value = parent.querySelector(".descriptionArticle").textContent.slice(13)
             inputPrix.value = parent.querySelector(".prixArticle").textContent.slice(6, -3)
             inputStatut.value = parent.querySelector(".statutArticle").textContent
             inputDate.value = parent.querySelector(".dateArticle").textContent
+            submitBtn.textContent = "Modifier"
             parent.querySelector("div .modifyBtn").textContent = "Modify"
-            let idArticle = parent.querySelector(".idArticle").textContent
-            request(`articles?id=${idArticle}`, {
-                method: 'PUT',
-                body: {
-                    titre: inputTitre.value,
-                    description: inputDescription.value,
-                    prix: inputPrix.value,
-                    statut: inputStatut.value,
-                    date: inputDate.value
-                }
-            })
             dialogForm.showModal()
-        }        
+        }
+        if(event.target.textContent == "supprimer"){
+            request(`/articles/${idArticle}`, {
+                method: 'DELETE'
+            })
+        }   
+    }
+})
+submitBtn.addEventListener('click', (e) => {
+    e.preventDefault()
+    if(submitBtn.textContent === "Modifier"){
+        console.log("its modifying")
+        request(`/articles/${idArticle}`, {
+            method: 'PUT',
+            body: {
+                titre: inputTitre.value,
+                description: inputDescription.value,
+                prix: inputPrix.value,
+                statut: inputStatut.value,
+                date: inputDate.value
+            }
+        })
     }
 })
 
